@@ -1,7 +1,7 @@
-import time
+from pytest import fixture
 from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
-from pytest import fixture
+
 from config.config import Config
 
 
@@ -26,6 +26,3 @@ def driver_init() -> WebDriver:
     title = driver.title
     print(title)
     driver.quit()
-
-
-

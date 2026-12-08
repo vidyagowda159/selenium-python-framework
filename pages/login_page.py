@@ -1,13 +1,14 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.remote.webdriver import WebDriver
+from selenium.webdriver.remote.webelement import WebElement
+
 from .inventory_page import InventoryPage
 
 
 class LoginPage:
-    username_textbox = (By.ID, 'user-name')
-    password_textbox = (By.ID, 'password')
-    login_button = (By.ID, 'login-button')
+    username_textbox = (By.ID, "user-name")
+    password_textbox = (By.ID, "password")
+    login_button = (By.ID, "login-button")
 
     def __init__(self, driver: WebDriver) -> None:
         self.driver = driver
@@ -21,11 +22,8 @@ class LoginPage:
     def click_login(self) -> WebElement:
         self.driver.find_element(*self.login_button).click()
 
-    def login(self, 
-              username: str, 
-              password: str) -> InventoryPage:
+    def login(self, username: str, password: str) -> InventoryPage:
         self.enter_username(username)
         self.enter_password(password)
         self.click_login()
         return InventoryPage(self.driver)
-
