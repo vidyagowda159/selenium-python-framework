@@ -1,11 +1,12 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from .base_page import BasePage
 
-class InventoryPage:
+
+class InventoryPage(BasePage):
     products_title = By.CLASS_NAME, "title"
     app_logo = By.CLASS_NAME, "app_logo"
     burger_icon = By.ID, "react-burger-menu-btn"
@@ -14,40 +15,32 @@ class InventoryPage:
     inventory_item = By.CLASS_NAME, "inventory_item"
     logout_button = By.ID, "logout_sidebar_link"
 
-    def __init__(self, driver: WebDriver) -> None:
-        self.driver = driver
-
-    # User is redirected to the Inventory page.
-    # URL contains /inventory.html.
-    def get_current_url(self) -> str:
-        return self.driver.current_url
-
     # Page title displays Products.
     def get_product_title(self) -> str:
-        return self.driver.find_element(*self.products_title).text
+        return self.get_text(self.products_title)
 
     # Burger (menu) button is visible.
     def is_menu_bar_visible(self) -> bool:
-        return self.driver.find_element(*self.burger_icon).is_displayed()
+        return self.is_visible(self.burger_icon)
 
     # Shopping cart icon is visible.
     def is_shopping_cart_icon_visible(self) -> bool:
-        return self.driver.find_element(*self.shopping_cart_icon).is_displayed()
+        return self.is_visible(self.shopping_cart_icon)
 
     # App logo is visible.
     def is_app_logo_visible(self) -> bool:
-        return self.driver.find_element(*self.app_logo).is_displayed()
+        return self.is_visible(self.app_logo)
 
     # Inventory list is displayed.
     def is_inventory_list_displayed(self) -> bool:
-        return self.driver.find_element(*self.inventory_list).is_displayed()
+        return self.is_visible(self.inventory_list)
 
     # At least one inventory item is present.
     def get_inventory_items(self) -> list[WebElement]:
-        return self.driver.find_elements(*self.inventory_item)
+        return self.find_elements(self.inventory_item)
 
     def open_menu(self) -> None:
-        self.driver.find_element(*self.burger_icon).click()
+        self.click_element(self.burger_icon)
 
     # Logout option is available after opening the menu.
     def is_logout_option_visible(self) -> bool:
